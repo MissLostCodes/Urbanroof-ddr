@@ -1,0 +1,11 @@
+langchain
+langgraph
+google-generativeai
+faiss-cpu
+pymupdf
+pydantic
+python-dotenv
+tqdm
+google
+google-genai
+langchain-google-genai

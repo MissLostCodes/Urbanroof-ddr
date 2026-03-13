@@ -1,0 +1,18 @@
+[project]
+name = "urbanroof-ddr"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "faiss-cpu>=1.13.2",
+    "google>=3.0.0",
+    "google-genai>=1.67.0",
+    "google-generativeai>=0.8.6",
+    "langchain>=1.2.12",
+    "langgraph>=1.1.2",
+    "pydantic>=2.12.5",
+    "pymupdf>=1.27.2",
+    "python-dotenv>=1.2.2",
+    "tqdm>=4.67.3",
+]
