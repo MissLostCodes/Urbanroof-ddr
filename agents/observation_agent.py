@@ -1,5 +1,11 @@
 import logging
+
+from langchain.agents import create_agent
+from langchain.agents.structured_output import ProviderStrategy
+from langchain_core.messages import HumanMessage
+
 from agents.base_agent import BaseAgent
+from schemas.inspection_schema import Observation
 
 
 logger = logging.getLogger(__name__)
@@ -12,38 +18,92 @@ logging.basicConfig(
 
 class ObservationAgent(BaseAgent):
 
-    def run(self, text_chunks):
+    def __init__(self):
 
-        logger.info("Starting observation extraction")
+        super().__init__()
 
-        observations = []
+        logger.info("Initializing ObservationAgent")
 
-        for i, chunk in enumerate(text_chunks):
+        # Structured output agent
+        self.agent = create_agent(
+            model=self.llm,
+            tools=[],
+            response_format=ProviderStrategy(Observation),
+            system_prompt="""
+You are a building inspection expert.
 
-            logger.info(f"Processing chunk {i}")
+Extract observations from a building inspection report.
 
-            chunk_lower = chunk.lower()
+Each observation must include:
+- area
+- problem
+- evidence
 
-            if "damp" in chunk_lower:
+Allowed values for "area":
 
-                logger.info("Dampness detected")
+Bathroom
+Bedroom
+Balcony
+Terrace
+External Wall
+Hall
+Passage
+Staircase
+Unknown
 
-                observations.append({
-                    "area": "Wall",
-                    "problem": "Dampness detected",
-                    "evidence": chunk[:200]
-                })
+Rules:
+- Do NOT invent facts
+- Use only information from the report
+- Extract only clear structural observations
+"""
+        )
 
-            if "crack" in chunk_lower:
+        logger.info("ObservationAgent initialized successfully")
 
-                logger.info("Crack detected")
 
-                observations.append({
-                    "area": "Structure",
-                    "problem": "Cracks observed",
-                    "evidence": chunk[:200]
-                })
+    def run(self, state):
 
-        logger.info(f"Observation extraction complete. Found {len(observations)} issues")
+        text_chunks = state["text_chunks"]
 
-        return observations
+        logger.info(f"Processing {len(text_chunks)} text chunks")
+
+        try:
+
+            # Join chunks into a single inspection document
+            report_text = "\n\n".join(text_chunks[:10])
+
+            logger.info("Sending full report to LLM for observation extraction")
+
+            result = self.agent.invoke({
+                "messages": [
+                    HumanMessage(
+                        content=f"""
+Extract building observations from the following inspection report.
+
+Inspection Report:
+
+{report_text}
+"""
+                    )
+                ]
+            })
+
+            structured = result["structured_response"]
+
+            # ObservationList schema returns observations list
+            observations = structured.observations
+
+            # store into pipeline state
+            state["observations"] = observations
+
+            logger.info(
+                f"Observation extraction completed. "
+                f"{len(observations)} observations found."
+            )
+
+            return state
+
+        except Exception as e:
+
+            logger.error(f"Observation extraction failed: {e}")
+            raise

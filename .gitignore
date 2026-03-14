@@ -1,63 +1,52 @@
-# Python-generated files
+# ========================
+# Python
+# ========================
 __pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+*.pyc
+*.pyo
+*.pyd
+*.log
 
 # Virtual environments
-.venv
-
-
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[cod]
-*$py.class
-
-# Environments
-.env
+venv/
+.env/
 .venv/
-/bin/
-/lib/
-/lib64/
-/parts/
-/sdist/
-/var/
-*.egg
-*.egg-info/
-.installed.cfg
-.Python
 
-# uv lock file (recommended to include in version control for reproducibility, but can be ignored if desired)
-# uv.lock
+# ========================
+# Secrets / API keys
+# ========================
+.env
+*.env
 
-# Distribution / packaging
-build/
-dist/
-wheels/
+# ========================
+# Generated data
+# ========================
 
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
+# Extracted artifacts
+extracted/*
+!extracted/.gitkeep
 
-# Unit test / coverage reports
-htmlcov/
-.tox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-.hypothesis/
-.pytest_cache/
+# Output reports
+output/*
+!output/.gitkeep
 
-# IDE specific files
-.idea/
-.vscode/
-*.swp
-*.swo
+# Vector database
+extracted/faiss.index
 
-# OS specific files
+# ========================
+# OS files
+# ========================
 .DS_Store
+Thumbs.db
+
+# ========================
+# IDE files
+# ========================
+.vscode/
+.idea/
+
+# ========================
+# Temporary files
+# ========================
+*.tmp
+*.bak

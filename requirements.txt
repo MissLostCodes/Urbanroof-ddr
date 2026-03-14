@@ -9,3 +9,7 @@ tqdm
 google
 google-genai
 langchain-google-genai
+opencv-python
+markdown
+weasyprint
+streamlit

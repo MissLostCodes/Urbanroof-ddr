@@ -82,3 +82,35 @@
 #
 # if __name__ == "__main__":
 #     main()
+
+
+from agents.observation_agent import ObservationAgent
+
+
+def main():
+
+    print("Testing ObservationAgent...\n")
+
+    # Example inspection text
+    text_chunks = [
+        "The north wall shows severe dampness due to water leakage.",
+        "Hairline cracks are visible near the window frame in the living room.",
+        "The flooring and paint appear to be in good condition."
+    ]
+
+    # Initialize agent
+    agent = ObservationAgent()
+
+    # Run analysis
+    observations = agent.run(text_chunks)
+
+    print("\nExtracted Observations:\n")
+
+    for obs in observations:
+        print(obs)
+
+    print("\nTotal observations:", len(observations))
+
+
+if __name__ == "__main__":
+    main()

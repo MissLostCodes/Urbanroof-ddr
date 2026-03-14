@@ -1,14 +1,20 @@
 from pydantic import BaseModel
 from typing import List
-
+from schemas.areas import Area
 
 class Observation(BaseModel):
 
-    area: str
+    area: Area
     problem: str
     evidence: str
 
 
+class ImageObservation(BaseModel):
+
+    area: Area
+    description: str
+    thermal_anomaly: str
+    
 class RootCause(BaseModel):
 
     area: str
